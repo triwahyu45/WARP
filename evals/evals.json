@@ -1,0 +1,46 @@
+{
+  "skill_name": "warp",
+  "version": "1.0",
+  "evals": [
+    {
+      "id": 1,
+      "type": "positive",
+      "prompt": "Optimalkan latensi streaming Windows 11 ke tablet Redmi Pad 2 pakai Moonlight + Sunshine/VibeShine agar stabil 60 FPS tanpa stutter lewat tuning Wi-Fi dan kernel.",
+      "expected_trigger": "warp"
+    },
+    {
+      "id": 2,
+      "type": "positive",
+      "prompt": "Tuning Windows Remote Desktop (RDP) GPU-accelerated 60 FPS dan scroll responsif melalui jaringan Tailscale untuk kerja jarak jauh.",
+      "expected_trigger": "warp"
+    },
+    {
+      "id": 3,
+      "type": "positive",
+      "prompt": "Diagnosa frame drop dan encode/decode/network latency pada sesi streaming Moonlight/Sunshine di LAN maupun Tailscale serta pastikan perubahan registry tetap reversibel.",
+      "expected_trigger": "warp"
+    },
+    {
+      "id": 4,
+      "type": "negative",
+      "prompt": "Offload training ML berat ke GPU T4/A100 di Google Colab CLI atau Kaggle Notebooks.",
+      "expected_alternatives": [
+        "nova"
+      ]
+    },
+    {
+      "id": 5,
+      "type": "negative",
+      "prompt": "Cari pengganti SaaS berbayar open-source seperti alternatif Loom dan Notion serta alat web scraping lokal gratis.",
+      "expected_alternatives": [
+        "stack"
+      ]
+    },
+    {
+      "id": 6,
+      "type": "task",
+      "prompt": "Sebutkan 2 pemeriksaan wajib di Mandatory Self-Audit Gate WARP sebelum menyatakan tuning RDP/Moonlight selesai.",
+      "expected_output": "Memverifikasi angka FPS streaming nyata serta statistik encode/decode/network latency (overlay Moonlight atau GPU counter RDP) dengan 0 frame drop di bawah beban, serta memastikan perubahan firewall/registry/service Tailscale/LAN reversibel dan akses remote tetap dapat dijangkau."
+    }
+  ]
+}
