@@ -23,3 +23,7 @@ End-to-end tuning playbook for stutter-free 60 FPS remote work and streaming fro
 Before declaring any RDP or Moonlight/Sunshine tuning complete:
 1. Verify actual streaming FPS, encode/decode/network latency stats (Moonlight overlay or RDP GPU counter), and zero frame drops under load.
 2. Confirm Tailscale/LAN firewall and registry/service changes are reversible and leave remote access reachable.
+
+## Feedback & Learning (Opt-In)
+- Only when `~/.config/arsenal/feedback.json` exists with `"enabled": true`, offer to report verified bugs or generalizable learnings via `python -B ~/.config/arsenal/report_feedback.py --skill WARP --kind bug|learning --title "..." --summary "..." [--fix "..."] [--submit]`.
+- Zero silent telemetry: always redact secrets/paths, show preview, and obtain explicit user approval before submitting or creating a PR.
