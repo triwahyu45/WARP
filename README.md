@@ -41,3 +41,7 @@ git clone https://github.com/triwahyu45/WARP.git ~/.claude/skills/WARP
 ## When to Trigger / Search Keywords
 
 `warp`, `rdp 60fps`, `windows rdp lag`, `tailscale rdp`, `moonlight`, `sunshine`, `vibeshine`, `remote desktop tuning`
+
+## Optional support
+
+ARSENAL skills are free and open source under the MIT License. If you'd like to support maintenance, use [Trakteer](https://trakteer.id/triwahyu45) or [Saweria](https://saweria.co/triwahyu45).

@@ -25,6 +25,8 @@ Before declaring any RDP or Moonlight/Sunshine tuning complete:
 2. Confirm Tailscale/LAN firewall and registry/service changes are reversible and leave remote access reachable.
 - Estimate latency offline with [latency_check.py](scripts/latency_check.py): `python -B scripts/latency_check.py --encode-ms 4 --net-ms 6 --decode-ms 3 --json`.
 
+Optional support: [Trakteer](https://trakteer.id/triwahyu45) or [Saweria](https://saweria.co/triwahyu45).
+
 ## Updates & Feedback (Optional)
 
 - **Weekly update check (read-only):** At most every 7 days, if `~/.config/arsenal/check_updates.py` exists, run `python -B ~/.config/arsenal/check_updates.py --quiet` (zero telemetry, never auto-overwrites; disable with `--disable`).
