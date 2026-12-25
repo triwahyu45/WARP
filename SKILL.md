@@ -15,6 +15,7 @@ End-to-end tuning playbook for stutter-free 60 FPS remote work and streaming fro
 
 - **Windows RDP 60 FPS & Scroll Tuning**: [`references/windows-rdp-60fps.md`](references/windows-rdp-60fps.md)
 - **Moonlight + Sunshine/VibeShine Kernel & Wi-Fi Tuning**: [`references/moonlight-sunshine.md`](references/moonlight-sunshine.md)
+- **USB-over-IP MCU Flashing (VirtualHere) & SMB/SFTP Tuning**: [`references/usb-ip-and-smb-tuning.md`](references/usb-ip-and-smb-tuning.md) *(remote tablet ESP32/STM32 flashing over Tailscale + `CM_PROB_NOT_CONFIGURED` fix + SMB/SFTP throughput tuning)*
 
 ---
 
