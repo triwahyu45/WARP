@@ -8,6 +8,7 @@ compatibility: Windows 10/11 Host + Tailscale + Moonlight/Sunshine/VibeShine
 # Warp Stream Tuning (RDP + Moonlight Low-Latency Suite)
 
 End-to-end tuning playbook for stutter-free 60 FPS remote work and streaming from Windows hosts to Android tablets or remote clients over Tailscale/LAN.
+- **Golden Starter**: [`templates/sunshine_low_latency.conf`](templates/sunshine_low_latency.conf) (Sunshine/Moonlight host profile for HEVC/AV1, bitrate, FEC, frame pacing & Tailscale MTU notes).
 
 ---
 
@@ -18,6 +19,25 @@ End-to-end tuning playbook for stutter-free 60 FPS remote work and streaming fro
 - **USB-over-IP MCU Flashing (VirtualHere) & SMB/SFTP Tuning**: [`references/usb-ip-and-smb-tuning.md`](references/usb-ip-and-smb-tuning.md) *(remote tablet ESP32/STM32 flashing over Tailscale + `CM_PROB_NOT_CONFIGURED` fix + SMB/SFTP throughput tuning)*
 
 ---
+
+## Quick Workflow
+
+1. Choose transport (`Tailscale RDP` vs `Moonlight + Sunshine/VibeShine`) and match host display resolution to the client.
+2. Start from [`templates/sunshine_low_latency.conf`](templates/sunshine_low_latency.conf) (HEVC/CBR/ULL, `fec_percentage = 20`, Tailscale MTU-safe packet sizing).
+3. Run `python -B scripts/latency_check.py --encode-ms 4 --net-ms 6 --decode-ms 3 --json` to baseline total glass-to-glass latency.
+4. Confirm live FPS, decode/network stats, and keep every firewall/registry tweak reversible.
+
+## Top Pitfalls
+
+- Setting bitrate too high over Wi-Fi/Tailscale, causing packet fragmentation and periodic frame drops.
+- Forcing AV1 when either host encoder or tablet decoder lacks hardware AV1 support.
+- Making irreversible firewall/registry edits without keeping a backup or fallback remote path.
+- Chasing host CPU tweaks before checking whether decode latency or Wi-Fi jitter is the actual bottleneck.
+
+## Example Prompt → Output
+
+- **Prompt:** "Generate a 60 FPS Sunshine config profile and check total latency budget for 4/6/3 ms."
+- **Output:** [`templates/sunshine_low_latency.conf`](templates/sunshine_low_latency.conf) + `latency_check.py` JSON summary (`13 ms` encode+net+decode budget).
 
 ## Mandatory Self-Audit Gate
 
