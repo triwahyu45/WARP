@@ -1,0 +1,4 @@
+interface:
+  display_name: "WARP"
+  short_description: "Tune remote desktop and game streaming latency."
+  brand_color: "#64748B"
